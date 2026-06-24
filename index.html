@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Kory &amp; Rocio · A Greek Honeymoon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --aegean:#1b6ca8; --deep:#0f4c75; --sky:#5aa9d6; --wash:#f8f6f1; --paper:#fffdf9;
+    --ink:#26282d; --muted:#6b6f78; --sand:#e9dfcd; --line:#e7e1d5;
+    --sunset:#e0915a; --terra:#cf6b4a; --gold:#c19a4b; --rose:#d98a86;
+    --shadow:0 18px 50px -22px rgba(15,40,70,.35);
+    --r:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--wash);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,.display{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:.2px;}
+  a{color:var(--aegean);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px;}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(248,246,241,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 22px;}
+  nav a{font-size:13px;color:var(--muted);padding:6px 12px;border-radius:999px;text-decoration:none;transition:.2s;}
+  nav a:hover{background:#fff;color:var(--deep);box-shadow:var(--shadow);text-decoration:none;}
+  nav .brand{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--deep);font-weight:600;margin-right:auto;}
+
+  /* HERO */
+  .hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;
+    background:linear-gradient(180deg,rgba(15,40,70,.05),rgba(15,40,70,.55)),
+      linear-gradient(120deg,#2b6ea3 0%,#5aa9d6 38%,#e9c79a 72%,#e0915a 100%);}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.0;transition:opacity 1.2s;z-index:0;}
+  .hero img.on{opacity:.62;}
+  .hero .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,55,.1) 30%,rgba(10,30,55,.62) 100%);z-index:1;}
+  .hero .wrap{position:relative;z-index:2;padding-bottom:48px;padding-top:80px;}
+  .hero .kicker{font-size:13px;letter-spacing:3px;text-transform:uppercase;opacity:.92;margin-bottom:10px;}
+  .hero h1{font-size:clamp(44px,8vw,86px);line-height:1.0;margin:0 0 14px;font-weight:600;text-shadow:0 2px 30px rgba(0,0,0,.25);}
+  .hero p{font-size:clamp(17px,2.4vw,21px);max-width:640px;font-weight:300;text-shadow:0 1px 12px rgba(0,0,0,.3);}
+  .hero .meta{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:7px 14px;border-radius:999px;font-size:13.5px;}
+
+  /* SECTIONS */
+  section{padding:64px 0;}
+  .eyebrow{font-size:12.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:8px;}
+  h2.sec{font-size:clamp(30px,5vw,46px);margin:0 0 6px;color:var(--deep);}
+  .lead{font-size:18px;color:var(--muted);max-width:680px;margin:0 0 8px;font-weight:300;}
+  .divider{height:1px;background:var(--line);max-width:1080px;margin:0 auto;}
+
+  /* VIBE strip */
+  .vibe{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;}
+  .vibe .v{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);}
+  .vibe .v .ic{font-size:26px;}
+  .vibe .v h3{margin:10px 0 4px;font-size:22px;color:var(--deep);}
+  .vibe .v p{margin:0;font-size:14.5px;color:var(--muted);}
+
+  /* ROUTE */
+  .route{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:26px;font-family:'Cormorant Garamond',serif;}
+  .route .stop{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);min-width:140px;}
+  .route .stop b{display:block;font-size:22px;color:var(--deep);}
+  .route .stop span{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--muted);letter-spacing:.5px;}
+  .route .arrow{color:var(--sky);font-size:24px;}
+  .cut{margin-top:14px;font-size:13.5px;color:var(--muted);}
+  .cut b{color:var(--terra);}
+
+  /* DECISION / side-by-side */
+  .decision{margin-top:30px;}
+  .dh{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+  .dh .tag{background:var(--deep);color:#fff;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 11px;border-radius:999px;}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px;}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative;}
+  .card .photo{position:relative;height:190px;background-size:cover;background-position:center;}
+  .card .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;}
+  .card .photo img.on{opacity:1;}
+  .card .photo .ph-label{position:absolute;left:14px;bottom:12px;z-index:2;color:#fff;font-family:'Cormorant Garamond',serif;font-size:20px;text-shadow:0 1px 10px rgba(0,0,0,.5);}
+  .card .photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.35));z-index:1;}
+  .card .body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1;}
+  .opt{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:600;}
+  .card h3{margin:0;font-size:25px;color:var(--deep);line-height:1.15;}
+  .price{display:inline-flex;align-items:baseline;gap:6px;background:var(--wash);border:1px solid var(--line);padding:6px 12px;border-radius:10px;font-size:14px;align-self:flex-start;}
+  .price b{font-size:18px;color:var(--terra);font-family:'Cormorant Garamond',serif;}
+  ul.f{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px;}
+  ul.f li{font-size:14px;padding-left:24px;position:relative;color:#3c3f46;}
+  ul.f li:before{content:"›";position:absolute;left:6px;color:var(--sky);font-weight:700;}
+  .bestfor{margin-top:auto;font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;}
+  .bestfor b{color:var(--deep);}
+  .ribbon{position:absolute;top:14px;right:-2px;background:linear-gradient(90deg,var(--gold),#d9b667);color:#fff;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:600;padding:6px 14px 6px 12px;border-radius:8px 0 0 8px;box-shadow:var(--shadow);z-index:3;}
+  .reco{border-color:var(--gold);box-shadow:0 18px 50px -20px rgba(193,154,75,.5);}
+  .verdict{margin-top:18px;background:linear-gradient(120deg,#fff8ec,#fdf1e6);border:1px solid #f0dcc2;border-radius:14px;padding:16px 20px;font-size:14.5px;}
+  .verdict b{color:var(--terra);}
+  .btnlink{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--aegean);}
+
+  /* DAY feel */
+  .days{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px;}
+  .day{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);}
+  .day .t{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--terra);font-weight:600;}
+  .day h4{margin:6px 0 8px;font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--deep);font-weight:600;}
+  .day p{margin:0;font-size:14px;color:var(--muted);}
+
+  /* place band */
+  .band{position:relative;border-radius:var(--r);overflow:hidden;color:#fff;padding:42px 30px;margin-top:8px;box-shadow:var(--shadow);}
+  .band .scrim{position:absolute;inset:0;z-index:1;}
+  .band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s;z-index:0;}
+  .band img.on{opacity:.55;}
+  .band .inner{position:relative;z-index:2;}
+  .band .num{font-family:'Cormorant Garamond',serif;font-size:15px;opacity:.85;letter-spacing:2px;}
+  .band h2{font-size:clamp(32px,6vw,52px);margin:4px 0 8px;text-shadow:0 2px 20px rgba(0,0,0,.3);}
+  .band p{max-width:560px;font-weight:300;font-size:16.5px;text-shadow:0 1px 10px rgba(0,0,0,.35);margin:0;}
+
+  /* money explainer */
+  .rule{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px;}
+  .rule .r{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);}
+  .rule .r .h{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--deep);margin-bottom:8px;}
+  .rule .r.splurge{border-top:4px solid var(--gold);}
+  .rule .r.save{border-top:4px solid var(--aegean);}
+  .note{background:#eef6fb;border:1px solid #d4e7f3;border-radius:14px;padding:16px 20px;margin-top:20px;font-size:14px;color:#244a63;}
+
+  footer{background:var(--deep);color:#dfeaf2;padding:48px 0;text-align:center;}
+  footer h2{color:#fff;font-size:34px;margin:0 0 10px;}
+  footer p{max-width:560px;margin:0 auto 8px;font-weight:300;opacity:.9;}
+  .caveat{font-size:12px;color:var(--muted);text-align:center;padding:26px 22px;max-width:760px;margin:0 auto;}
+
+  .compare.three{grid-template-columns:repeat(3,1fr);}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px;}
+  .budget{margin-top:24px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;}
+  .budget .row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 22px;border-bottom:1px solid var(--line);font-size:15px;}
+  .budget .row:last-child{border-bottom:none;}
+  .budget .row .lbl{display:flex;align-items:center;gap:10px;color:#3c3f46;}
+  .budget .row .amt{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--deep);white-space:nowrap;}
+  .budget .row.total{background:linear-gradient(120deg,#fff8ec,#fdf1e6);}
+  .budget .row.total .lbl{font-weight:600;color:var(--ink);}
+  .budget .row.total .amt{color:var(--terra);font-size:22px;font-weight:600;}
+
+  /* hotel comparison tables */
+  section{scroll-margin-top:84px;}
+  .htable-wrap{margin-top:18px;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow-x:auto;background:var(--paper);}
+  .htable{width:100%;border-collapse:collapse;font-size:14.5px;min-width:620px;}
+  .htable thead th{background:linear-gradient(120deg,#0f4c75,#1b6ca8);color:#fff;text-align:left;padding:12px 16px;font-weight:600;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;}
+  .htable td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:middle;}
+  .htable tbody tr:hover{background:#fbf7ef;}
+  .htable .pname{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--deep);font-weight:600;line-height:1.12;}
+  .htable .psub{font-size:12px;color:var(--muted);}
+  .htable td.tprice{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--terra);white-space:nowrap;}
+  .htable a.view{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:13px;color:var(--aegean);white-space:nowrap;}
+  .htable td.grp{background:#f3eee3;font-family:'Cormorant Garamond',serif;font-size:14.5px;color:var(--deep);font-weight:600;letter-spacing:.3px;text-transform:none;}
+  .tier{display:inline-block;font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;padding:3px 8px;border-radius:999px;font-weight:600;white-space:nowrap;}
+  .tier.fhr{background:#f3e6c8;color:#8a6b1f;}
+  .tier.edit{background:#dceaf5;color:#1b5a86;}
+  .tier.both{background:#e7e0f2;color:#5b4596;}
+  .tier.points{background:#e2eede;color:#3f6b3a;}
+  .tier.airbnb{background:#f6e4dd;color:#b05a3c;}
+  .tier.cash{background:#ececec;color:#555;}
+  .tnote{margin-top:12px;font-size:12.5px;color:var(--muted);font-style:italic;}
+
+  /* island intro + stay-length guide */
+  .islandintro{margin-top:24px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:26px;}
+  .islandintro p{margin:0 0 12px;font-size:15.5px;color:#3c3f46;line-height:1.65;}
+  .islandintro p:last-of-type{margin-bottom:0;}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;}
+  .fact{background:var(--wash);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:12.5px;color:var(--deep);}
+  .nights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;}
+  .nights .n{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;box-shadow:var(--shadow);}
+  .nights .n.rec{border-color:var(--gold);box-shadow:0 12px 30px -16px rgba(193,154,75,.5);}
+  .nights .n .tag2{font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--terra);font-weight:600;}
+  .nights .n .hd{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--deep);font-weight:600;margin-top:2px;}
+  .nights .n p{margin:6px 0 0;font-size:13.5px;color:var(--muted);}
+
+  /* things-to-do list */
+  .todo{margin-top:24px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:26px;}
+  .todo .eyebrow{margin-bottom:16px;}
+  .todo ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:13px 30px;}
+  .todo ul li{font-size:14.5px;padding-left:20px;position:relative;color:#3c3f46;line-height:1.5;}
+  .todo ul li:before{content:"›";position:absolute;left:3px;color:var(--sky);font-weight:700;}
+  .todo ul li b{color:var(--deep);}
+  .todo .flow{margin:20px 0 0;font-size:14.5px;color:#3c3f46;border-top:1px dashed var(--line);padding-top:16px;line-height:1.65;}
+  .todo .flow b{color:var(--terra);}
+  @media(max-width:820px){ .todo ul{grid-template-columns:1fr;} }
+
+  /* island chooser */
+  .isles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px;}
+  .isle{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:9px;border-top:4px solid var(--sky);}
+  .isle.anchor{border-top-color:var(--gold);}
+  .isle .ihd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+  .isle h3{margin:0;font-family:'Cormorant Garamond',serif;font-size:27px;color:var(--deep);font-weight:600;}
+  .isle .role{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;font-weight:600;color:var(--terra);margin-top:-4px;}
+  .isle .vibe-t{font-size:14px;color:#3c3f46;line-height:1.55;margin:2px 0 0;}
+  .isle .meta2{margin-top:auto;display:flex;flex-direction:column;gap:6px;border-top:1px dashed var(--line);padding-top:12px;}
+  .isle .meta2 .m{font-size:12.5px;color:var(--muted);line-height:1.5;}
+  .isle .meta2 .m b{color:var(--deep);}
+  .oct{display:inline-block;font-size:10px;letter-spacing:.3px;text-transform:uppercase;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;}
+  .oct.yes{background:#e2eede;color:#3f6b3a;}
+  .oct.late{background:#dceaf5;color:#1b5a86;}
+  .oct.check{background:#f6efd9;color:#8a6b1f;}
+  @media(max-width:820px){ .isles{grid-template-columns:1fr;} }
+
+  @media(max-width:820px){
+    .compare,.compare.three,.rule,.grid2,.nights{grid-template-columns:1fr;}
+    .vibe,.days{grid-template-columns:1fr;}
+    nav .brand{margin-right:0;width:100%;text-align:center;}
+    .budget .row{flex-direction:column;align-items:flex-start;gap:4px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">K &amp; R · Greece</span>
+    <a href="#shape">Start Here</a>
+    <a href="#route">The Trip</a>
+    <a href="#islands">Pick Islands</a>
+    <a href="#fly">Getting There</a>
+    <a href="#athens">Athens</a>
+    <a href="#santorini">Santorini</a>
+    <a href="#cost">Cost</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <img alt="Santorini caldera at sunset" class="hero-img"
+    src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=2000&q=80">
+  <div class="scrim"></div>
+  <div class="wrap">
+    <div class="kicker">A Honeymoon in Greece · October 2026</div>
+    <h1>Kory &amp; Rocio</h1>
+    <p>Ten unhurried days in Greece. Athens to begin and Santorini to finish are the near-certain bookends — <em>the one island in between is yours to choose.</em></p>
+    <div class="meta">
+      <span class="pill">🏛️ Athens to start</span>
+      <span class="pill">🏝️ One island, your pick</span>
+      <span class="pill">🌅 Santorini to finish</span>
+    </div>
+  </div>
+</header>
+
+<!-- SHAPE -->
+<section id="shape">
+  <div class="wrap">
+    <div class="eyebrow">Start here</div>
+    <h2 class="sec">The main things to think about</h2>
+    <p class="lead">Before any booking, these are the decisions that actually shape the trip — roughly in the order they matter. Skim them, notice where you lean, and tell me; I'll build everything else around your answers.</p>
+
+    <div class="todo">
+      <div class="eyebrow">The big decisions, most impactful first</div>
+      <ul>
+        <li><b>1 · What's the trip really for?</b> History, the iconic postcard, or beach-and-relax — your blend decides where the nights go. <em>(More just below.)</em></li>
+        <li><b>2 · Where to splurge vs. save.</b> Put the money on the Santorini finale and one or two standout experiences; save on Athens and the middle island. That's how it stays elevated without blowing the budget.</li>
+        <li><b>3 · The one middle island.</b> Pick it by vibe — Naxos (laid-back), Paros (a little more buzz), or Crete (deep history, but a flight away). One island is what keeps it a honeymoon, not a tour.</li>
+        <li><b>4 · Santorini: how central &amp; how busy.</b> In a town (walkable, iconic, busiest) or a resort just outside (calmer, cheaper, a short ride in). <em>(More just below.)</em></li>
+      </ul>
+    </div>
+
+    <div class="dh" style="margin-top:28px;"><span class="tag">More on #1 · your priority blend</span></div>
+    <div class="vibe" style="margin-top:14px;">
+      <div class="v"><div class="ic">🏛️</div><h3>Lean into history</h3><p>If you want history woven through the trip, we add a night or two in <b>Athens</b> (plus a Delphi day, or lean toward a history-rich island like Naxos or Crete).</p></div>
+      <div class="v"><div class="ic">🌅</div><h3>The iconic Greece</h3><p>If you want the postcard — the blue domes and caldera you see in all the videos — we keep <b>Santorini</b> as the centerpiece with its full run of nights.</p></div>
+      <div class="v"><div class="ic">🏖️</div><h3>More beach &amp; water</h3><p>If swimming and sand are the dream, we add days on a beachier island like <b>Naxos or Paros</b> — Santorini is a volcanic crater with few real beaches (though a resort you never need to leave can still scratch that itch).</p></div>
+    </div>
+
+    <div class="dh" style="margin-top:28px;"><span class="tag">More on #4 · how central on Santorini</span></div>
+    <div class="islandintro" style="margin-top:14px;">
+      <p><b>How central do you want to be?</b> This is the one trade-off worth settling up front (full detail in the <a href="#santorini">Santorini section</a>):</p>
+      <ul class="f" style="margin-top:8px;">
+        <li><b>In the thick of it</b> — stay in one of the towns and walk straight out to the blue-domed views. The liveliest option, but the busiest; the three main caldera towns take a little transport to hop between.</li>
+        <li><b>The best of both</b> — split the stay: a cave room right in town for a couple of nights, then splurge on a resort for a couple of nights.</li>
+        <li><b>Most relaxing</b> — a resort just outside the towns: a lower nightly price and more calm, and you can still pop into town for the sights. Skip this only if you'd rather be walkable to the hustle and bustle.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ROUTE -->
+<section id="route">
+  <div class="wrap">
+    <div class="eyebrow">The shape of the trip</div>
+    <h2 class="sec">Two anchors, your islands between</h2>
+    <p class="lead">Athens to land and Santorini to finish are nearly locked — those are the bookends. In between, you choose one island (that's the next section). We always end on Santorini on purpose: the best last impression for a honeymoon.</p>
+    <div class="route">
+      <div class="stop"><b>Athens</b><span>START · 2 NIGHTS</span></div>
+      <span class="arrow">→</span>
+      <div class="stop"><b>Your island</b><span>YOU CHOOSE · 1</span></div>
+      <span class="arrow">→</span>
+      <div class="stop"><b>Santorini</b><span>FINISH · 4 NIGHTS</span></div>
+      <span class="arrow">→</span>
+      <div class="stop"><b>Home</b><span>VIA ATHENS</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CHOOSE ISLANDS -->
+<section id="islands">
+  <div class="wrap">
+    <div class="eyebrow">The big decision</div>
+    <h2 class="sec">Choose your islands</h2>
+    <p class="lead">Athens and Santorini are the near-certain bookends. The one open question is the middle — pick the single island whose vibe pulls at you most, and I'll build the route, nights, and ferries around it.</p>
+    <div class="isles">
+
+      <div class="isle anchor">
+        <div class="ihd"><h3>Athens</h3><span class="oct yes">Open year-round</span></div>
+        <div class="role">Anchor · the start</div>
+        <p class="vibe-t">Your way in: the Acropolis and 3,000 years of history, lively neighborhoods, and Greece's best food. A gentle two-night landing before the islands.</p>
+        <div class="meta2">
+          <div class="m"><b>Getting in:</b> fly into Athens (ATH) — the hub for everything</div>
+          <div class="m"><b>Best for:</b> history + an easy arrival · <a href="#athens">see details →</a></div>
+        </div>
+      </div>
+
+      <div class="isle anchor">
+        <div class="ihd"><h3>Santorini</h3><span class="oct late">Open latest into fall</span></div>
+        <div class="role">Anchor · the finish</div>
+        <p class="vibe-t">The romantic caldera finale — cliffside cave suites, infinity pools, and the most cinematic sunsets in Greece. The honeymoon wow ending.</p>
+        <div class="meta2">
+          <div class="m"><b>Getting in:</b> ferry from the Cyclades, or fly (JTR)</div>
+          <div class="m"><b>Best for:</b> romance + the last impression · <a href="#santorini">see details →</a></div>
+        </div>
+      </div>
+
+      <div class="isle">
+        <div class="ihd"><h3>Naxos</h3><span class="oct late">Stays lively in Oct</span></div>
+        <div class="role">Island · the laid-back one</div>
+        <p class="vibe-t">The biggest Cycladic island and the most laid-back: long sandy swimmable beaches, marble mountain villages, and the best food value in Greece.</p>
+        <div class="meta2">
+          <div class="m"><b>Getting in:</b> ferry — 20–30 min from Paros, ~2h to Santorini</div>
+          <div class="m"><b>Best for:</b> relaxing + light adventure + value · <a href="#naxos">see details →</a></div>
+        </div>
+      </div>
+
+      <div class="isle">
+        <div class="ihd"><h3>Paros</h3><span class="oct late">Open latest into fall</span></div>
+        <div class="role">Island · the all-rounder</div>
+        <p class="vibe-t">Laid-back yet lively — the harbor town of Naoussa for dining and a little buzz, pretty beaches, and ceramic studios. The most flexible all-rounder.</p>
+        <div class="meta2">
+          <div class="m"><b>Getting in:</b> the Cyclades ferry hub (Naxos 20–30 min); flights via Athens only</div>
+          <div class="m"><b>Best for:</b> relaxed with a touch of nightlife · <a href="#paros">see details →</a></div>
+        </div>
+      </div>
+
+      <div class="isle">
+        <div class="ihd"><h3>Crete</h3><span class="oct yes">Open year-round</span></div>
+        <div class="role">Island · a trip of its own</div>
+        <p class="vibe-t">Greece's largest island — Minoan ruins (Knossos), dramatic gorges, the pretty old town of Chania, and arguably the country's best food.</p>
+        <div class="meta2">
+          <div class="m"><b>Getting in:</b> a flight, not a quick ferry hop (~1h) — a separate leg</div>
+          <div class="m"><b>Best for:</b> beaches + deep history, if you don't mind flying · <a href="#crete">see details →</a></div>
+        </div>
+      </div>
+
+    </div>  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FLIGHTS -->
+<section id="fly">
+  <div class="wrap">
+    <div class="eyebrow">Day 1 · The travel day</div>
+    <h2 class="sec">Getting there from LAX</h2>
+    <p class="lead">There's no nonstop from LAX to Athens, so it's one connection either way. Here are the two shapes a travel day can take — with flight times and rough cost — so you know what to expect.</p>
+
+    <div class="decision">
+      <div class="compare">
+        <div class="card">
+          <span class="ribbon">Often lands earlier</span>
+          <div class="photo" style="background:linear-gradient(120deg,#0f4c75,#3282b8 60%,#5aa9d6);">
+            <span class="ph-label">Via a US hub</span>
+          </div>
+          <div class="body">
+            <span class="opt">Option A</span>
+            <h3>LAX → US hub → Athens</h3>
+            <div class="price">Nonstops to Athens from New York (JFK), Atlanta, Boston &amp; Chicago</div>
+            <ul class="f">
+              <li><b>LAX→JFK</b> ~5h20m · layover ~2–3h · <b>JFK→ATH</b> ~9h30m (overnight)</li>
+              <li><b>LAX→ATL</b> ~4h20m · <b>ATL→ATH</b> ~10h15m — another easy hub</li>
+              <li>One layover, then a single long overnight leg straight into Athens</li>
+              <li>Plan on ~18–20 hours door-to-door with the connection</li>
+            </ul>
+            <div class="bestfor"><b>Best for:</b> the fewest stops, often one airline end-to-end — and the US-hub connections can get you into Athens a little earlier.</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="photo" style="background:linear-gradient(120deg,#244a63,#2e5f86 55%,#c98b5e);">
+            <span class="ph-label">Via Europe</span>
+          </div>
+          <div class="body">
+            <span class="opt">Option B</span>
+            <h3>LAX → Paris / Amsterdam → Athens</h3>
+            <div class="price">Connect through a major European hub (Paris, Amsterdam, Frankfurt, Rome)</div>
+            <ul class="f">
+              <li><b>LAX→CDG</b> ~10h45m (overnight) · layover · <b>CDG→ATH</b> ~3h20m</li>
+              <li><b>LAX→AMS</b> ~10h30m · <b>AMS→ATH</b> ~3h25m</li>
+              <li>The long leg comes first, then a short, easy hop down into Athens</li>
+              <li>More departure times to choose from, and a fresher arrival</li>
+            </ul>
+            <div class="bestfor"><b>Best for:</b> a gentler arrival (one overnight) and more schedule choices.</div>
+          </div>
+        </div>
+      </div>
+      <div class="verdict">✈️ <b>Roughly what to budget (per person, round-trip, October):</b> plan on about <b>$1,600–2,500</b> in the main cabin for these dates. Either way it's one connection and you land in Athens the next day, so plan for a full travel day plus the overnight.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ATHENS -->
+<section id="athens">
+  <div class="wrap">
+    <div class="band">
+      <img class="lazy" data-src="https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1600&q=80" alt="Acropolis Athens">
+      <div class="scrim" style="background:linear-gradient(120deg,rgba(60,50,30,.55),rgba(120,90,45,.45));"></div>
+      <div class="inner">
+        <div class="num">DAYS 1–3</div>
+        <h2>Athens</h2>
+        <p>A gentle landing. Ancient ruins above, leafy café streets below — and zero pressure to see it all.</p>
+      </div>
+    </div>
+
+    <div class="todo">
+      <div class="eyebrow">Things to do</div>
+      <ul>
+        <li><b>Acropolis &amp; Parthenon</b> — the icon; go for the last entry slot in the late afternoon, when crowds thin and the marble glows at golden hour</li>
+        <li><b>Acropolis Museum</b> — the sculptures in context, and a cool midday break</li>
+        <li><b>Plaka &amp; Anafiotika</b> — wander the old-town lanes tucked under the Acropolis</li>
+        <li><b>Monastiraki</b> — flea market, vintage shops, street food, old-city buzz</li>
+        <li><b>A rooftop dinner</b> — the classic Athens evening, Acropolis lit up across the skyline</li>
+        <li><b>Day trip to Delphi</b> (optional) — the ancient oracle in the mountains, ~2.5h each way</li>
+      </ul>
+      <p class="flow"><b>Piecing together 2 days:</b> Save the Acropolis for the last entry of the day — the heat and crowds drop and the marble glows at golden hour. Pair it with the Acropolis Museum earlier that afternoon, then a rooftop dinner after. Spend the rest of your time wandering Plaka's lanes with coffee, or trade a half-day for the Delphi trip if you want one big adventure before the islands.</p>
+    </div>
+
+    <div class="decision">
+      <div class="dh"><span class="tag">First — what kind of stay?</span></div>
+      <p class="lead" style="margin-top:6px;">Athens has three very different moods. Tell me which one you'd love and I'll book to match — the table below has the specific picks for each.</p>
+      <div class="compare three">
+        <div class="card">
+          <div class="photo" style="background:linear-gradient(120deg,#6b5836,#9c7d44 60%,#c8a85e);"><span class="ph-label">Old-world charm</span></div>
+          <div class="body">
+            <span class="opt">Option 1 · grande dame</span>
+            <h3>Classic &amp; historic</h3>
+            <ul class="f">
+              <li><b>Hotel Grande Bretagne</b> or <b>King George</b> — Syntagma's grand Luxury Collection landmarks</li>
+              <li>Marble, old-world glamour, rooftop Acropolis views</li>
+              <li>A real sense-of-occasion start to the honeymoon</li>
+            </ul>
+            <div class="bestfor"><b>Best for:</b> timeless elegance and a big arrival moment.</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="photo" style="background:linear-gradient(120deg,#244a63,#2e5f86 55%,#5aa9d6);"><span class="ph-label">Modern &amp; design</span></div>
+          <div class="body">
+            <span class="opt">Option 2 · contemporary</span>
+            <h3>Sleek &amp; boutique</h3>
+            <ul class="f">
+              <li><b>Athens Capital (MGallery)</b> or <b>Coco-Mat Athens BC</b></li>
+              <li>Design-forward and current, often with a rooftop pool</li>
+              <li>Same central location, a fresher feel</li>
+            </ul>
+            <div class="bestfor"><b>Best for:</b> a stylish, contemporary vibe.</div>
+          </div>
+        </div>
+        <div class="card reco">
+          <span class="ribbon">Saves for the islands</span>
+          <div class="photo" style="background:linear-gradient(120deg,#244a63,#1b6ca8 55%,#c98b5e);"><span class="ph-label">Save with an Airbnb</span></div>
+          <div class="body">
+            <span class="opt">Option 3 · value</span>
+            <h3>A Plaka apartment</h3>
+            <ul class="f">
+              <li>A beautiful central apartment in Plaka or Koukaki</li>
+              <li>It's only ~2 nights here, and the grande-dames now run ~$900</li>
+              <li>Put the savings toward the Santorini splurge</li>
+            </ul>
+            <div class="bestfor"><b>Best for:</b> spending the budget where it counts — the islands.</div>
+          </div>
+        </div>
+      </div>
+      <div class="dh" style="margin-top:26px;"><span class="tag">The specific picks · matched to the three styles</span></div>
+      <div class="htable-wrap">
+        <table class="htable">
+          <thead><tr><th>Property</th><th>Type</th><th>~Price/night</th><th>FHR/Edit</th><th></th></tr></thead>
+          <tbody>
+            <tr><td colspan="5" class="grp">① Old-world charm · grande dame</td></tr>
+            <tr><td><span class="pname">Hotel Grande Bretagne</span><br><span class="psub">Syntagma · Luxury Collection</span></td><td><span class="tier fhr">FHR</span></td><td class="tprice">~$900</td><td>bkfst + upgrade</td><td><a class="view" href="https://www.marriott.com/en-us/hotels/athlc-hotel-grande-bretagne-a-luxury-collection-hotel-athens/overview/" target="_blank">View →</a></td></tr>
+            <tr><td><span class="pname">King George</span><br><span class="psub">Syntagma · Luxury Collection</span></td><td><span class="tier fhr">FHR</span></td><td class="tprice">~$900</td><td>bkfst + upgrade</td><td><a class="view" href="https://www.google.com/search?q=King+George+a+Luxury+Collection+Hotel+Athens" target="_blank">View →</a></td></tr>
+            <tr><td colspan="5" class="grp">② Modern &amp; design</td></tr>
+            <tr><td><span class="pname">Athens Capital Center</span><br><span class="psub">Syntagma · MGallery</span></td><td><span class="tier cash">Hotel</span></td><td class="tprice">~$300–450</td><td>—</td><td><a class="view" href="https://www.google.com/search?q=Athens+Capital+Center+Hotel+MGallery" target="_blank">View →</a></td></tr>
+            <tr><td><span class="pname">Coco-Mat Athens BC</span><br><span class="psub">Syntagma · rooftop Acropolis view</span></td><td><span class="tier cash">Design</span></td><td class="tprice">~$300–450</td><td>rooftop bar, modern rooms</td><td><a class="view" href="https://www.google.com/search?q=Coco-Mat+Athens+BC+hotel" target="_blank">View →</a></td></tr>
+            <tr><td colspan="5" class="grp">③ Save with an Airbnb · recommended</td></tr>
+            <tr><td><span class="pname">Athens apartment · A</span><br><span class="psub">Hand-picked apartment · Plaka/Koukaki</span></td><td><span class="tier airbnb">Airbnb</span></td><td class="tprice">tap to view</td><td>★ pick</td><td><a class="view" href="https://www.airbnb.com/rooms/821040430633542436?check_in=2026-10-02&amp;check_out=2026-10-04&amp;adults=2" target="_blank">View →</a></td></tr>
+            <tr><td><span class="pname">Athens apartment · B</span><br><span class="psub">Hand-picked apartment · Plaka/Koukaki</span></td><td><span class="tier airbnb">Airbnb</span></td><td class="tprice">tap to view</td><td>★ pick</td><td><a class="view" href="https://www.airbnb.com/rooms/42131209?check_in=2026-10-02&amp;check_out=2026-10-04&amp;adults=2" target="_blank">View →</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="verdict">💡 <b>My nudge:</b> with only ~2 nights here, a Plaka/Koukaki apartment saves the most for the islands — but if you want the arrival to feel special, the grande-dames (~$900) absolutely deliver it. If you end the trip with a buffer night by the airport before flying home, <b>Sofitel Athens Airport</b> (attached to the terminal) is the easy pick.</div>
+      <p class="tnote">Grouped to match the three styles above. Every option links straight to its live listing.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- NAXOS -->
+<section id="naxos">
+  <div class="wrap">
+    <div class="band">
+      <img class="lazy" data-src="https://images.unsplash.com/photo-1601581875039-e899893d520c?auto=format&fit=crop&w=1600&q=80" alt="Naxos">
+      <div class="scrim" style="background:linear-gradient(120deg,rgba(20,70,110,.5),rgba(90,169,214,.35));"></div>
+      <div class="inner">
+        <div class="num">THE MIDDLE ISLAND · OPTION</div>
+        <h2>Naxos</h2>
+        <p>Long sandy beaches, marble mountain villages, and the most authentic, unhurried island of the trip.</p>
+      </div>
+    </div>
+
+    <div class="islandintro">
+      <p>Naxos is the <b>relaxed, authentic</b> heart of the trip — the biggest of the Cyclades and the most self-sufficient, so it never feels touristy or rushed. Mornings on a long sandy beach, afternoons wandering a Venetian old town or driving up to marble mountain villages, evenings over a slow taverna dinner that costs a fraction of Santorini. This is the stop where you actually exhale. <b>And unlike Mykonos, Naxos stays alive year-round</b> — so it's still warm and welcoming in October, not winding down.</p>
+      <p>The beaches here are the real thing — long stretches of <b>soft golden sand and calm, swimmable water</b> (the swimming Santorini doesn't have). <b>Plaka</b> is the longest and most beautiful; <b>Agios Prokopios</b> has the best-equipped sand and clearest water; <b>Agios Georgios</b> is walkable from town. Base yourself in <b>Naxos Town (Chora)</b> for walkable dining, the Kastro lanes and the Portara sunset, or out on <b>Plaka / Agios Prokopios</b> for a toes-in-the-sand beach base. A rental car unlocks the mountain villages.</p>
+      <div class="facts">
+        <span class="fact">🏖️ Best for: relaxing &amp; authentic</span>
+        <span class="fact">🏝️ Long sandy swimmable beaches</span>
+        <span class="fact">🌅 Portara sunset &amp; Kastro lanes</span>
+        <span class="fact">🏔️ Marble mountain villages</span>
+        <span class="fact">🍽️ Best food value in the Cyclades</span>
+      </div>    </div>
+
+    <div class="todo">
+      <div class="eyebrow">Things to do</div>
+      <ul>
+        <li><b>Plaka Beach</b> — the long soft-sand beach with mellow beach bars and calm swimming</li>
+        <li><b>Agios Prokopios &amp; Agia Anna</b> — more easy, swimmable sand just up the coast</li>
+        <li><b>Naxos Town (Chora)</b> — the Kastro lanes, the old market, waterfront tavernas</li>
+        <li><b>The Portara</b> — the giant marble gate by the harbor; the sunset spot</li>
+        <li><b>Halki &amp; the Tragea valley</b> — olive groves and a kitron-liqueur tasting at the old distillery</li>
+        <li><b>Apiranthos &amp; the Temple of Demeter</b> — a marble mountain village and an ancient ruin in the hills</li>
+        <li><b>Slow extras</b> (optional) — a Naxian cooking class, a horseback ride to the beach, or a boat trip</li>
+      </ul>
+      <p class="flow"><b>Piecing together 3 days:</b> One pure beach day at Plaka. One easy day in Chora — the Kastro lanes, then the Portara at sunset. One day with a rental car up into the mountain villages. If slow is the goal, swap the village day for a second beach day.</p>
+    </div>
+
+    <div class="decision">
+      <div class="dh"><span class="tag">Where you stay · ranked luxe → value</span></div>
+      <p class="lead" style="margin-top:6px;">Naxos is independent-boutique country — beautiful boutique stays that run slightly less than Santorini.</p>
+      <div class="htable-wrap">
+        <table class="htable">
+          <thead><tr><th>Property</th><th>Type</th><th>~Price/night</th><th>Notes</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><span class="pname">Naxian Collection</span><br><span class="psub">Stelida · luxury villas &amp; suites, private pools</span></td><td><span class="tier cash">Luxe boutique</span></td><td class="tprice">~$400–800</td><td>private pool + jacuzzi, sea views</td><td><a class="view" href="https://www.google.com/search?q=Naxian+Collection+Naxos" target="_blank">View →</a></td></tr>
+            <tr><td><span class="pname">18 Grapes Hotel</span><br><span class="psub">Agios Prokopios · adults-friendly boutique</span></td><td><span class="tier cash">Boutique</span></td><td class="tprice">~$300–550</td><td>private pools, sunset restaurant + wine</td><td><a class="view" href="https://www.google.com/search?q=18+Grapes+Hotel+Naxos" target="_blank">View →</a></td></tr>
+            <tr><td><span class="pname">Naxian on the Beach</span><br><span class="psub">Plaka Beach · couples-only, beachfront</span></td><td><span class="tier cash">Boutique</span></td><td class="tprice">~$350–600</td><td>breakfast in bed, dinner on the sand</td><td><a class="view" href="https://www.google.com/search?q=Naxian+on+the+Beach+Naxos" target="_blank">View →</a></td></tr>
+            <tr><td><span class="pname">Hotel Grotta</span><br><span class="psub">Naxos Town · panoramic sea views</span></td><td><span class="tier cash">Value pick</span></td><td class="tprice">~$150–250</td><td>walkable to town, superb breakfast</td><td><a class="view" href="https://www.google.com/search?q=Hotel+Grotta+Naxos" target="_blank">View →</a></td></tr>
+            <tr><td><span class="pname">Naxos Airbnb · browse</span><br><span class="psub">Chora / Plaka · private studios &amp; suites</span></td><td><span class="tier airbnb">Airbnb</span></td><td class="tprice">tap to view</td><td>family-run, great value</td><td><a class="view" href="https://www.airbnb.com/s/Naxos--Greece/homes?checkin=2026-10-04&amp;checkout=2026-10-07&amp;adults=2" target="_blank">View →</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="verdict">💡 <b>Naxos is the easy save.</b> It's almost all independent boutique stays, and even a private-pool suite here runs well under Santorini's caldera rates — so you get a beautiful, romantic base <em>and</em> keep the budget for the finale. <b>Naxian Collection</b> and <b>18 Grapes</b> are the splurge-lite picks (private pools, sea views); <b>Hotel Grotta</b> is the value sweet spot right in town. Worth stretching to 4 nights if the calendar allows — the slow pace here is the whole point.</div>
+      <p class="tnote">Ranked most → least luxurious. No FHR/Edit luxury chains on Naxos — that's exactly why it's the budget-friendly middle of the trip. Naxos → Santorini is a short ~2-hour ferry.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PAROS -->
+<section id="paros">
+  <div class="wrap">
+    <div class="band" style="background:linear-gradient(120deg,#1b6ca8,#5aa9d6 55%,#e9c79a);">
+      <div class="inner">
+        <div class="num">THE MIDDLE ISLAND · OPTION</div>
+        <h2>Paros</h2>
+        <p>Laid-back yet lively — whitewashed harbor towns, pretty beaches, and just a little buzz when you want it.</p>
+      </div>
+    </div>
+
+    <div class="islandintro">
+      <p>Paros is the <b>most flexible all-rounder</b> of the Cyclades — relaxed and authentic, but with a little more life than Naxos when you want it. Mornings on the beach, afternoons wandering the harbor town of <b>Naoussa</b> or the old port of <b>Parikia</b>, evenings over harbor-side seafood and a cocktail bar or two. It pairs beautifully with Santorini, and like Santorini it <b>stays open latest into the fall</b> — a safe October pick.</p>
+      <p>Base in <b>Naoussa</b> for the prettiest harbor, the best dining and easy beach access, or <b>Parikia</b> for ferry-port convenience and one of Greece's oldest churches. Beaches range from the smooth-granite coves of <b>Kolymbithres</b> to calm, family-friendly <b>Molos</b> and <b>Lageri</b>; a short boat reaches the sleepy coves of <b>Antiparos</b> next door. A rental car or the local buses make it all easy.</p>
+      <div class="facts">
+        <span class="fact">🍸 Best for: relaxed + a little buzz</span>
+        <span class="fact">⛵ Naoussa harbor dining</span>
+        <span class="fact">🏖️ Kolymbithres &amp; calm beaches</span>
+        <span class="fact">🏺 Ceramic studios &amp; old churches</span>
+        <span class="fact">🍂 Stays open latest into fall</span>
+      </div>
+    </div>
+
+    <div class="todo">
+      <div class="eyebrow">Things to do</div>
+      <ul>
+        <li><b>Naoussa</b> — the postcard fishing harbor; dinner on the water, then the cocktail bars</li>
+        <li><b>Parikia</b> — the old port town and Panagia Ekatontapiliani, one of Greece's oldest churches</li>
+        <li><b>Kolymbithres</b> — surreal smooth-granite coves and a classic Paros photo spot</li>
+        <li><b>Antiparos boat trip</b> — a short hop to quiet coves and sea caves next door</li>
+        <li><b>Lefkes</b> — a pretty inland mountain village away from the coast</li>
+        <li><b>Ceramic studios</b> — Paros's craft tradition; browse the workshops or try a class</li>
+      </ul>
+      <p class="flow"><b>Piecing together 3 days:</b> One slow beach day (Kolymbithres or Molos). One day around Naoussa — a harbor wander, a long lunch, sunset and dinner on the water. One day for a boat trip to Antiparos or a drive up to Lefkes. Easy to stretch longer if you fall for it.</p>
+    </div>
+
+    <div class="decision">
+      <div class="dh"><span class="tag">Where you stay · ranked luxe → value</span></div>
+      <p class="lead" style="margin-top:6px;">Like Naxos, Paros is boutique-and-design country — lovely stays that run slightly less than Santorini.</p>
+      <div class="htable-wrap">
+        <table class="htable">
+          <thead><tr><th>Property</th><th>Type</th><th>~Price/night</th><th>Notes</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><span class="pname">Cosme, a Luxury Collection Resort</span><br><span class="psub">near Naoussa · beachfront</span></td><td><span class="tier cash">Luxe resort</span></td><td class="tprice">~$500–900</td><td>plunge pools, spa, sea views</td><td><a class="view" href="https://www.google.com/search?q=Cosme+Luxury+Collection+Paros" target="_blank">View →</a></td></tr>
+            <tr><td><span class="pname">Parilio</span><br><span class="psub">near Kolymbithres · Design Hotels</span></td><td><span class="tier cash">Design</span></td><td class="tprice">~$450–800</td><td>serene, design-forward, spa</td><td><a class="view" href="https://www.google.com/search?q=Parilio+Hotel+Paros+Design+Hotels" target="_blank">View →</a></td></tr>
+            <tr><td><span class="pname">Andronis Minois</span><br><span class="psub">near Naoussa · wellness boutique</span></td><td><span class="tier cash">Boutique</span></td><td class="tprice">~$350–600</td><td>spa, sea views</td><td><a class="view" href="https://www.google.com/search?q=Andronis+Minois+Paros" target="_blank">View →</a></td></tr>
+            <tr><td><span class="pname">Paros Airbnb · browse</span><br><span class="psub">Naoussa / Parikia · private studios &amp; suites</span></td><td><span class="tier airbnb">Airbnb</span></td><td class="tprice">tap to view</td><td>great value</td><td><a class="view" href="https://www.airbnb.com/s/Paros--Greece/homes?adults=2" target="_blank">View →</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="verdict">💡 <b>Paros keeps the middle affordable</b> like Naxos, with a bit more evening life. <b>Cosme</b> (Luxury Collection) is the splurge-lite standout near Naoussa; <b>Parilio</b> is the design-lover's pick; an Airbnb in Naoussa is the easy save.</div>
+      <p class="tnote">Open latest into the fall — a safe October island. Paros → Santorini is a well-connected Cyclades ferry.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SANTORINI -->
+<section id="santorini">
+  <div class="wrap">
+    <div class="band">
+      <img class="lazy" data-src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&fit=crop&w=1600&q=80" alt="Santorini Oia blue domes">
+      <div class="scrim" style="background:linear-gradient(120deg,rgba(15,40,70,.45),rgba(224,145,90,.4));"></div>
+      <div class="inner">
+        <div class="num">DAYS 7–10 · THE FINALE</div>
+        <h2>Santorini</h2>
+        <p>The reason you end here: a cave suite on the cliff, breakfast on the terrace, the caldera glowing gold at sunset.</p>
+      </div>
+    </div>
+
+    <div class="islandintro">
+      <p>Santorini is the <b>romantic, cinematic finale.</b> The island curls around a flooded volcano, and the western cliffs — Oia, Imerovigli, Firostefani, Fira — are stacked with whitewashed cave houses, blue domes, and infinity pools that hang over the caldera. Days here are slow on purpose: breakfast on the terrace, a swim, a caldera sail, a sunset that stops conversation.</p>
+      <p><b>Everyone loves Oia</b> — and for good reason: it's the most beautiful, most photographed village and the classic sunset spot (it does draw a crowd at golden hour). For a quieter, equally jaw-dropping base, <b>Imerovigli</b> sits at the highest point with the most serene views; <b>Fira</b> is livelier with shops and nightlife. One honest note: Santorini's beaches are volcanic <b>black-and-red sand</b> on the far side of the island — lovely, but it's the <em>views, wine, and romance</em> people come for here, not the swimming.</p>
+      <div class="facts">
+        <span class="fact">💍 Best for: romance &amp; sunsets</span>
+        <span class="fact">🌅 Oia + caldera views</span>
+        <span class="fact">🍷 Volcanic Assyrtiko wineries</span>
+        <span class="fact">⛵ Caldera catamaran sail</span>
+        <span class="fact">🖤 Black-sand beaches (low-key)</span>
+      </div>    </div>
+
+    <div class="decision">
+      <div class="dh"><span class="tag">The big call · crowds &amp; location</span></div>
+      <p class="lead" style="margin-top:6px;">On Santorini, two things shape everything: <b>crowds</b> and <b>location</b>. Good news for October — shoulder season thins the famous Oia crush, so being in town is far more pleasant than in peak summer. So the real choice is the <em>kind</em> of room and how central you want to be.</p>
+      <div class="compare">
+        <div class="card">
+          <div class="photo" style="background:linear-gradient(120deg,#0f4c75,#3282b8 55%,#e0915a);">
+            <span class="ph-label">In the caldera · Oia</span>
+          </div>
+          <div class="body">
+            <span class="opt">Option A · the icon</span>
+            <h3>A cave suite in Oia</h3>
+            <ul class="f">
+              <li>The cliff-carved cave room with a plunge pool hanging over the caldera</li>
+              <li>Blue domes, the famous sunset, and the best dining right at your door</li>
+              <li>Trade-off: the busiest village and priciest beds — though October takes the edge off</li>
+            </ul>
+            <div class="bestfor"><b>Best for:</b> the full, in-the-postcard cave-house fantasy.</div>
+          </div>
+        </div>
+        <div class="card reco">
+          <span class="ribbon">Views + value</span>
+          <div class="photo" style="background:linear-gradient(120deg,#244a63,#1b6ca8 55%,#c98b5e);">
+            <span class="ph-label">Just outside Oia</span>
+          </div>
+          <div class="body">
+            <span class="opt">Option B · the calm version</span>
+            <h3>A resort with the views, outside Oia</h3>
+            <ul class="f">
+              <li>A beautiful suite or small resort in Imerovigli or Firostefani — the same caldera, more room to breathe</li>
+              <li>Quieter, more private, and noticeably better value than Oia itself</li>
+              <li>Oia is a ~10-min taxi away whenever you want to wander it or catch the sunset there</li>
+            </ul>
+            <div class="bestfor"><b>Best for:</b> the same jaw-dropping views, without being in the thick of it.</div>
+          </div>
+        </div>
+      </div>
+      <div class="verdict">🌅 <b>The honeymoon move:</b> if the cave-house look is the dream, book a night or two right in Oia; otherwise base just outside it in Imerovigli for the same views with more calm and better value — and pop into Oia for one sunset. October's thinner crowds make either one work beautifully.</div>
+    </div>
+
+    <div class="todo">
+      <div class="eyebrow">Things to do</div>
+      <ul>
+        <li><b>Caldera catamaran sail</b> — hot springs, swimming and dinner aboard; the best way to see the cliffs</li>
+        <li><b>Oia</b> — wander the blue domes and the castle, and catch one famous sunset</li>
+        <li><b>Wine country</b> — Assyrtiko tastings at Santo Wines or Domaine Sigalas</li>
+        <li><b>Akrotiri</b> — the Bronze Age "Greek Pompeii," remarkably preserved</li>
+        <li><b>The caldera-edge walk</b> — the cliff path from Fira through Imerovigli to Oia</li>
+        <li><b>A black-sand beach</b> — Perissa or Kamari, low-key, on the far side of the island</li>
+        <li><b>Do nothing</b> — terrace breakfast and the plunge pool; honestly half the point</li>
+      </ul>
+      <p class="flow"><b>Piecing together 4 days:</b> Don't overfill it — the suite and the view are half the trip. A catamaran day, a wine-and-Akrotiri day, an Oia-and-sunset evening, and at least one day that never leaves the terrace. Add a black-sand beach only if you stretch to a fifth, even slower, night.</p>
+    </div>
+
+    <div class="decision">
+      <div class="dh"><span class="tag">Where you stay · ranked luxe → value</span></div>
+      <p class="lead" style="margin-top:6px;">However you split it — a caldera-view hotel, a cave suite, or a couple nights of each — here are the picks, ranked from the in-Oia splurges down to the better-value stays just outside it.</p>
+      <div class="htable-wrap">
+        <table class="htable">
+          <thead><tr><th>Property</th><th>Type</th><th>~Price/night</th><th>FHR/Edit</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><span class="pname">Canaves Epitome</span><br><span class="psub">Oia · caldera</span></td><td><span class="tier both">FHR + Edit</span></td><td class="tprice">~$900–1,800</td><td>both — compare</td><td><a class="view" href="https://www.google.com/search?q=Canaves+Epitome+Santorini" target="_blank">View →</a></td></tr>
+            <tr><td><span class="pname">Andronis Arcadia</span><br><span class="psub">Oia · caldera</span></td><td><span class="tier fhr">FHR</span></td><td class="tprice">~$800–1,500</td><td>bkfst + upgrade</td><td><a class="view" href="https://www.google.com/search?q=Andronis+Arcadia+Oia" target="_blank">View →</a></td></tr>
+            <tr><td><span class="pname">Canaves Oia Suites</span><br><span class="psub">Oia · caldera</span></td><td><span class="tier fhr">FHR</span></td><td class="tprice">~$700–1,200</td><td>bkfst + credit</td><td><a class="view" href="https://www.canaves.com/" target="_blank">View →</a></td></tr>
+            <tr><td><span class="pname">Katikies Chromata</span><br><span class="psub">Imerovigli · caldera</span></td><td><span class="tier fhr">FHR</span></td><td class="tprice">~$600–1,000</td><td>bkfst + upgrade</td><td><a class="view" href="https://www.google.com/search?q=Katikies+Chromata+Imerovigli" target="_blank">View →</a></td></tr>
+            <tr><td><span class="pname">Oia cave suite</span><br><span class="psub">Oia · StylishStays · private cave suite</span></td><td><span class="tier airbnb">Airbnb</span></td><td class="tprice">~$300–550</td><td>★ Recommended</td><td><a class="view" href="https://stylishstays.guestybookings.com/en/properties/5f50cc918331ff002c591e5f?minOccupancy=2&amp;checkIn=2026-10-07&amp;checkOut=2026-10-11&amp;adults=2" target="_blank">View →</a></td></tr>
+            <tr><td><span class="pname">Santorini cave suite · A</span><br><span class="psub">Hand-picked cave suite · private</span></td><td><span class="tier airbnb">Airbnb</span></td><td class="tprice">tap to view</td><td>private</td><td><a class="view" href="https://www.airbnb.com/rooms/1558117162217406784?check_in=2026-10-07&amp;check_out=2026-10-11&amp;adults=2" target="_blank">View →</a></td></tr>
+            <tr><td><span class="pname">Santorini cave suite · B</span><br><span class="psub">Hand-picked cave suite · private</span></td><td><span class="tier airbnb">Airbnb</span></td><td class="tprice">tap to view</td><td>private</td><td><a class="view" href="https://www.airbnb.com/rooms/939277?check_in=2026-10-07&amp;check_out=2026-10-11&amp;adults=2" target="_blank">View →</a></td></tr>
+            <tr><td><span class="pname">Santorini cave suite · C</span><br><span class="psub">Hand-picked cave suite · private</span></td><td><span class="tier airbnb">Airbnb</span></td><td class="tprice">tap to view</td><td>private</td><td><a class="view" href="https://www.airbnb.com/rooms/54246730?check_in=2026-10-07&amp;check_out=2026-10-11&amp;adults=2" target="_blank">View →</a></td></tr>
+            <tr><td><span class="pname">Santorini cave suite · D</span><br><span class="psub">Hand-picked cave suite · private</span></td><td><span class="tier airbnb">Airbnb</span></td><td class="tprice">tap to view</td><td>private</td><td><a class="view" href="https://www.airbnb.com/rooms/1436736396207420577?check_in=2026-10-07&amp;check_out=2026-10-11&amp;adults=2" target="_blank">View →</a></td></tr>
+            <tr><td><span class="pname">Santorini cave suite · E</span><br><span class="psub">Hand-picked cave suite · private</span></td><td><span class="tier airbnb">Airbnb</span></td><td class="tprice">tap to view</td><td>private</td><td><a class="view" href="https://www.airbnb.com/rooms/42348159?check_in=2026-10-07&amp;check_out=2026-10-11&amp;adults=2" target="_blank">View →</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">Top of the list = caldera hotels (the splurge half) · bottom = private cave suites (the save half). Tap any row to open its live listing — or see <a href="https://www.airbnb.com/wishlists/invite/4b9332fe-0f69-4ac8-bebd-9d646616ab3d?s=67&amp;unique_share_id=ad5eae48-6a33-499c-a7c9-aa3d6c168fc1" target="_blank">a few more hand-picked cave suites →</a></p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CRETE OPTIONAL -->
+<section id="crete">
+  <div class="wrap">
+    <div class="eyebrow">The big-island option</div>
+    <h2 class="sec">Want beaches + deep history? Consider Crete.</h2>
+    <p class="lead">Crete is a different kind of stop — Greece's largest island, reached by a short flight rather than a ferry hop, so it works as its own slower leg (and it's open nearly year-round). If beaches and history are the draw, here's what's worth doing.</p>
+    <div class="grid2">
+      <div class="day"><div class="t">Beaches</div><h4>Elafonisi &amp; Balos</h4><p>Pink-sand shores and a turquoise lagoon — some of the most beautiful beaches in Europe. Barefoot, slow days.</p></div>
+      <div class="day"><div class="t">Old Town</div><h4>Chania &amp; the Venetian Harbor</h4><p>Lantern-lit waterfront, the old lighthouse, narrow lanes, and long seafood dinners by the water.</p></div>
+      <div class="day"><div class="t">History</div><h4>Knossos &amp; Heraklion</h4><p>The legendary Minoan palace and the archaeological museum — the deepest history in Greece.</p></div>
+      <div class="day"><div class="t">Nature &amp; food</div><h4>Samaria Gorge &amp; tavernas</h4><p>A famous gorge hike if you're feeling active — and arguably the best food in Greece, in village tavernas.</p></div>
+    </div>
+    <div class="verdict">🏖️ For a beach finish, the easiest base is <b>near Chania</b> — an Old-Town boutique or a beach resort. Just say the word and I'll build it into the plan.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COST -->
+<section id="cost">
+  <div class="wrap">
+    <div class="eyebrow">What it runs</div>
+    <h2 class="sec">The full range — excluding flights</h2>
+    <p class="lead">A realistic total for the two of them across a ~9-night trip (Athens + your islands + Santorini). The stay choices are the biggest lever: lean Airbnb for the low end, lean luxury for the high end.</p>
+    <div class="budget">
+      <div class="row"><span class="lbl">🏨 Stays · ~9 nights (Athens · your islands · Santorini)</span><span class="amt">$2,500 – $8,500</span></div>
+      <div class="row"><span class="lbl">⛴️ Ferries &amp; island transport</span><span class="amt">$400 – $900</span></div>
+      <div class="row"><span class="lbl">🍽️ Food &amp; drink · ~10 days</span><span class="amt">$1,500 – $3,500</span></div>
+      <div class="row"><span class="lbl">🚤 Activities &amp; tours (caldera sail, wine, Akrotiri)</span><span class="amt">$500 – $1,500</span></div>
+      <div class="row"><span class="lbl">🚕 Transfers &amp; extras</span><span class="amt">$200 – $600</span></div>
+      <div class="row total"><span class="lbl">Total for two · excluding flights</span><span class="amt">~$5,100 – $15,000</span></div>
+    </div>
+    <p class="cut" style="margin-top:16px;">A comfortable honeymoon build — a couple of nights in a Santorini caldera suite plus a couple in a private cave suite, a boutique island stay in the middle, and an Airbnb in Athens — realistically lands around <b>$8,000–9,500</b> for the two of them, before flights. The big swing is Santorini: going full luxury (a grande-dame in Athens and four nights in a top caldera hotel) pushes toward the <b>$13,000–15,000</b> high end above, while leaning Airbnb and a value island pulls it down toward $6,000. A quieter island like Naxos or Paros keeps the middle affordable.</p>
+  </div>
+</section>
+
+
+<p class="caveat">A note on the visuals: photos here are representative Greek-island imagery to set the mood; every hotel and Airbnb above links to its <b>real listing</b> so you can see the actual property. Prices are indicative October shoulder-season ranges, not live quotes — final numbers come once dates are set. Loyalty programs (FHR / The Edit) and award charts change; we'll reconfirm at booking.</p>
+
+<script>
+  // Reveal hero + lazy images once loaded; gracefully keep the gradient if an image fails.
+  function activate(img){
+    var real = img.dataset.src || img.getAttribute('src');
+    if(img.dataset.src){ img.src = img.dataset.src; }
+    img.addEventListener('load', function(){ img.classList.add('on'); });
+    img.addEventListener('error', function(){ img.style.display='none'; }); // gradient shows through
+  }
+  document.querySelectorAll('.hero-img').forEach(function(i){
+    if(i.complete && i.naturalWidth>0){ i.classList.add('on'); }
+    i.addEventListener('load',function(){i.classList.add('on');});
+    i.addEventListener('error',function(){i.style.display='none';});
+  });
+  var lazies = document.querySelectorAll('img.lazy');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries,obs){
+      entries.forEach(function(e){ if(e.isIntersecting){ activate(e.target); obs.unobserve(e.target);} });
+    },{rootMargin:'200px'});
+    lazies.forEach(function(i){ io.observe(i); });
+  } else { lazies.forEach(activate); }
+
+  // Smooth in-page nav (robust across the preview panel + a real browser)
+  document.querySelectorAll('nav a[href^="#"]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      var id = link.getAttribute('href').slice(1);
+      var target = document.getElementById(id);
+      if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); history.replaceState(null,'','#'+id); }
+    });
+  });
+</script>
+</body>
+</html>
